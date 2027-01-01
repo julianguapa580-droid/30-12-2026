@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Download, KeyRound, ShieldCheck, Ticket, User, XCircle } from "lucide-react";
 import { api, setStoredToken } from "../api/client";
@@ -26,6 +26,16 @@ export default function ProfilePage() {
 
   const [currPass, setCurrPass] = useState("");
   const [newPass, setNewPass] = useState("");
+  const [confirmPass, setConfirmPass] = useState("");
+  const [showPasswords, setShowPasswords] = useState(false);
+  const [changingPassword, setChangingPassword] = useState(false);
+  const passwordField = useRef(null);
+
+  useEffect(() => {
+    if (user && window.location.hash === "#cambiar-contrasena") {
+      passwordField.current?.focus();
+    }
+  }, [user]);
 
   const loadBookings = async () => {
     try {
@@ -87,14 +97,27 @@ export default function ProfilePage() {
 
   const handleChangePassword = async (e) => {
     e.preventDefault();
+    if (newPass !== confirmPass) {
+      notify("Las contraseñas nuevas no coinciden.", "error");
+      return;
+    }
+    if (currPass === newPass) {
+      notify("Elige una contraseña distinta de la actual.", "error");
+      return;
+    }
+    setChangingPassword(true);
     try {
       const result = await api.changePassword({ current_password: currPass, new_password: newPass });
       if (result.token) setStoredToken(result.token);
       setCurrPass("");
       setNewPass("");
+      setConfirmPass("");
+      setShowPasswords(false);
       notify("Contraseña actualizada correctamente.", "success");
     } catch (err) {
       notify(err.message, "error");
+    } finally {
+      setChangingPassword(false);
     }
   };
 
@@ -169,21 +192,26 @@ export default function ProfilePage() {
           </div>
         </form>
 
-        <form className="glass-panel" style={{ padding: 24 }} onSubmit={handleChangePassword}>
+        <form id="cambiar-contrasena" className="glass-panel" style={{ padding: 24, scrollMarginTop: 100 }} onSubmit={handleChangePassword}>
           <h2 className="font-display" style={{ fontSize: "1.05rem", margin: "0 0 16px", display: "flex", alignItems: "center", gap: 8 }}>
             <KeyRound size={17} color="#38bdf8" /> Seguridad de Contraseña
           </h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <div className="field">
-              <label>Contraseña Actual</label>
-              <input type="password" className="input" required value={currPass} onChange={(e) => setCurrPass(e.target.value)} />
+              <label htmlFor="current-password">Contraseña actual</label>
+              <input id="current-password" ref={passwordField} autoComplete="current-password" type={showPasswords ? "text" : "password"} className="input" required value={currPass} onChange={(e) => setCurrPass(e.target.value)} />
             </div>
             <div className="field">
-              <label>Nueva Contraseña (mín. 8 caracteres)</label>
-              <input type="password" className="input" required minLength={8} value={newPass} onChange={(e) => setNewPass(e.target.value)} />
+              <label htmlFor="new-password">Nueva contraseña (mín. 8 caracteres)</label>
+              <input id="new-password" autoComplete="new-password" type={showPasswords ? "text" : "password"} className="input" required minLength={8} maxLength={128} value={newPass} onChange={(e) => setNewPass(e.target.value)} />
             </div>
-            <button type="submit" className="btn btn-ghost">
-              Actualizar Contraseña
+            <div className="field">
+              <label htmlFor="confirm-password">Confirmar nueva contraseña</label>
+              <input id="confirm-password" autoComplete="new-password" type={showPasswords ? "text" : "password"} className="input" required minLength={8} maxLength={128} value={confirmPass} onChange={(e) => setConfirmPass(e.target.value)} />
+            </div>
+            <label><input type="checkbox" checked={showPasswords} onChange={(e) => setShowPasswords(e.target.checked)} /> Mostrar contraseñas</label>
+            <button type="submit" className="btn btn-primary" disabled={changingPassword}>
+              {changingPassword ? "Actualizando…" : "Cambiar contraseña"}
             </button>
           </div>
         </form>

@@ -21,6 +21,7 @@ import {
   FileSpreadsheet,
   FileText,
   Grid3x3,
+  KeyRound,
   MapPin,
   Pencil,
   Plus,
@@ -761,6 +762,9 @@ export default function AdminPage() {
         </div>
 
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <Link to="/perfil#cambiar-contrasena" className="btn btn-ghost">
+            <KeyRound size={16} /> Cambiar mi contraseña
+          </Link>
           <button
             type="button"
             className="btn btn-ghost"
