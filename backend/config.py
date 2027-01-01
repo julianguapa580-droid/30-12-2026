@@ -11,7 +11,9 @@ os.makedirs(DATA_DIR, exist_ok=True)
 
 def _normalize_db_url(raw_url: str) -> str:
     if raw_url.startswith("postgres://"):
-        return raw_url.replace("postgres://", "postgresql://", 1)
+        return raw_url.replace("postgres://", "postgresql+psycopg2://", 1)
+    if raw_url.startswith("postgresql://"):
+        return raw_url.replace("postgresql://", "postgresql+psycopg2://", 1)
     return raw_url
 
 
