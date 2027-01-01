@@ -6,7 +6,16 @@ load_dotenv()
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
-os.makedirs(DATA_DIR, exist_ok=True)
+if not os.getenv("DATABASE_URL"):
+    if os.getenv("VERCEL"):
+        raise RuntimeError("Configura DATABASE_URL en Vercel antes de iniciar la aplicación.")
+    os.makedirs(DATA_DIR, exist_ok=True)
+
+vercel_host = os.getenv("VERCEL_PROJECT_PRODUCTION_URL") or os.getenv("VERCEL_URL")
+if os.getenv("VERCEL") and vercel_host:
+    public_url = f"https://{vercel_host}"
+    for key in ("FRONTEND_URL", "BACKEND_PUBLIC_URL", "CORS_ORIGINS"):
+        os.environ.setdefault(key, public_url)
 
 
 def _normalize_db_url(raw_url: str) -> str:
