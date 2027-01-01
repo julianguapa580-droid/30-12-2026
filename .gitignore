@@ -1,0 +1,24 @@
+# Dependencies and builds
+node_modules/
+dist/
+build/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Local databases and runtime files
+*.db
+*.db-*
+*.sqlite*
+*.log
+.pytest_cache/
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db

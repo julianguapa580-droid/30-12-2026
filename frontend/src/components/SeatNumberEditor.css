@@ -1,0 +1,18 @@
+.seat-number-editor { padding: 22px; max-width: 1100px; }
+.seat-number-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.seat-number-heading h3 { margin: 0; font-size: 1.1rem; }
+.seat-number-editor p { margin: 8px 0 14px; }
+.seat-number-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.seat-number-decks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; gap: 18px; margin-bottom: 16px; }
+.seat-number-plan { min-width: 0; padding: 12px; border: 1px solid #8ca0b455; border-radius: 12px; }
+.seat-number-plan h4 { margin: 0 0 10px; }
+.seat-number-back { margin-top: 10px; text-align: center; font-size: .8rem; opacity: .8; }
+.seat-number-stairs { width: fit-content; margin: 6px 0 6px auto; padding: 5px 10px; background: #d5dfe8; color: #304c65; border-radius: 7px; font-size: .78rem; font-weight: 700; }
+.seat-number-front { text-align: center; padding: 8px; border-radius: 8px; background: #dbe5ee; color: #173e62; font-weight: 600; }
+.seat-number-row { margin-top: 8px; }
+.seat-number-row-label { font-size: .75rem; }
+.seat-number-inputs { display: grid; gap: 6px; }
+.seat-number-inputs label { min-width: 0; }
+.seat-number-inputs input { width: 100%; text-align: center; padding: 8px 3px; }
+.seat-number-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.seat-number-error { color: #dc2626; }
